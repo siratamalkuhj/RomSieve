@@ -2331,7 +2331,7 @@ public sealed partial class GuiTests : IDisposable
             lblCounts.Text.Should().Be("Archivos: 0 / 0");
             lblStatus.Text.Should().Be("Listo.");
             mediaPreference.SelectedOption.Label.Should().Be("Cualquiera");
-            vm.AvailableLocaleOptions.Select(o => o.Label).Should().Equal("English", "Français", "Español");
+            vm.AvailableLocaleOptions.Select(o => o.Label).Should().Equal("English", "Français", "Español", "日本語");
             vm.Priorities.CountryPriority.AvailableItems.Should().Contain(i => i.Code == "ES" && i.Label.Contains("España"));
 
             // Switch back to French

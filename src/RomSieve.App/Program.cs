@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using Avalonia;
+using Avalonia.Media;
 using RomSieve.App.Services;
 using RomSieve.Core.Services;
 
@@ -22,5 +24,19 @@ internal sealed class Program
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
+            .With(new FontManagerOptions { FontFallbacks = JapaneseFontFallbacks })
             .LogToTrace();
+
+    /// <summary>
+    /// Fonts tried first for the characters Inter has not (kana, kanji), so that Japanese text is drawn with a
+    /// Japanese font rather than with the first CJK font of the system, often a Chinese one: Windows, then Linux.
+    /// </summary>
+    private static readonly FontFallback[] JapaneseFontFallbacks =
+    [
+        .. new[]
+        {
+            "Yu Gothic UI", "Meiryo UI", "Meiryo", "MS UI Gothic",
+            "Noto Sans CJK JP", "Noto Sans JP", "IPAexGothic", "IPAGothic", "TakaoGothic"
+        }.Select(name => new FontFallback { FontFamily = new FontFamily(name) })
+    ];
 }

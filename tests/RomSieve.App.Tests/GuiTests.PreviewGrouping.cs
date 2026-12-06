@@ -205,7 +205,7 @@ public sealed partial class GuiTests
 
                 // The badge follows the language and the theme, and fits in the status column next to the status
                 // (measured with the real fonts only)
-                foreach (var locale in new[] { "fr", "en", "es" })
+                foreach (var locale in new[] { "fr", "en", "es", "ja" })
                 {
                     vm.UiLocale = locale;
                     Settle(window);

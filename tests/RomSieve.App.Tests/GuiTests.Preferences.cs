@@ -210,6 +210,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task PreferencesWindow_Texts_ShouldNotBeCutInAnyLanguage(string locale)
     {
         if (Environment.GetEnvironmentVariable("ROMSIEVE_HEADLESS_SKIA") != "1")

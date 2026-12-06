@@ -208,6 +208,18 @@ public sealed class LocalizationService : ILocalizationService
                 ("MX", "México"), ("AR", "Argentina"), ("LA", "Latinoamérica"), ("KR", "Corea del Sur"),
                 ("CN", "China"), ("TW", "Taiwán"), ("HK", "Hong Kong"), ("AS", "Asia"),
                 ("PL", "Polonia"), ("RU", "Rusia"), ("GR", "Grecia"), ("CZ", "República Checa"), ("HU", "Hungría")
+            ],
+            ["ja"] =
+            [
+                ("FR", "フランス"), ("EU", "ヨーロッパ"), ("WO", "全世界 (World)"), ("US", "アメリカ合衆国"),
+                ("GB", "イギリス"), ("DE", "ドイツ"), ("JP", "日本"), ("IT", "イタリア"),
+                ("ES", "スペイン"), ("NL", "オランダ"), ("PT", "ポルトガル"), ("BE", "ベルギー"),
+                ("CH", "スイス"), ("AT", "オーストリア"), ("SE", "スウェーデン"), ("NO", "ノルウェー"),
+                ("DK", "デンマーク"), ("FI", "フィンランド"), ("SCAN", "スカンジナビア"), ("AU", "オーストラリア"),
+                ("CA", "カナダ"), ("NZ", "ニュージーランド"), ("IE", "アイルランド"), ("BR", "ブラジル"),
+                ("MX", "メキシコ"), ("AR", "アルゼンチン"), ("LA", "ラテンアメリカ"), ("KR", "韓国"),
+                ("CN", "中国"), ("TW", "台湾"), ("HK", "香港"), ("AS", "アジア"),
+                ("PL", "ポーランド"), ("RU", "ロシア"), ("GR", "ギリシャ"), ("CZ", "チェコ"), ("HU", "ハンガリー")
             ]
         };
 
@@ -267,6 +279,24 @@ public sealed class LocalizationService : ILocalizationService
                 ("sk", "Eslovaco (Slovak)"), ("sl", "Esloveno (Slovenian)"), ("sq", "Albanés (Albanian)"),
                 ("sr", "Serbio (Serbian)"), ("th", "Tailandés (Thai)"), ("tr", "Turco (Turkish)"),
                 ("ur", "Urdu"), ("vi", "Vietnamita (Vietnamese)"), ("yi", "Yidis (Yiddish)"), ("zh", "Chino (Chinese)")
+            ],
+            ["ja"] =
+            [
+                ("M", "多言語 (M / M2 〜 M9 のフラグ)"), ("en", "英語 (English)"), ("fr", "フランス語 (French)"),
+                ("de", "ドイツ語 (German)"), ("es", "スペイン語 (Spanish)"), ("it", "イタリア語 (Italian)"),
+                ("ja", "日本語 (Japanese)"), ("nl", "オランダ語 (Dutch)"), ("pt", "ポルトガル語 (Portuguese)"),
+                ("sv", "スウェーデン語 (Swedish)"), ("no", "ノルウェー語 (Norwegian)"), ("da", "デンマーク語 (Danish)"),
+                ("fi", "フィンランド語 (Finnish)"), ("pl", "ポーランド語 (Polish)"), ("ru", "ロシア語 (Russian)"),
+                ("ar", "アラビア語 (Arabic)"), ("bg", "ブルガリア語 (Bulgarian)"), ("bs", "ボスニア語 (Bosnian)"),
+                ("cs", "チェコ語 (Czech)"), ("cy", "ウェールズ語 (Welsh)"), ("el", "ギリシャ語 (Greek)"),
+                ("eo", "エスペラント (Esperanto)"), ("et", "エストニア語 (Estonian)"), ("fa", "ペルシア語 (Persian)"),
+                ("ga", "アイルランド語 (Irish)"), ("gu", "グジャラート語 (Gujarati)"), ("he", "ヘブライ語 (Hebrew)"),
+                ("hi", "ヒンディー語 (Hindi)"), ("hr", "クロアチア語 (Croatian)"), ("hu", "ハンガリー語 (Hungarian)"),
+                ("is", "アイスランド語 (Icelandic)"), ("ko", "韓国語 (Korean)"), ("lt", "リトアニア語 (Lithuanian)"),
+                ("lv", "ラトビア語 (Latvian)"), ("ms", "マレー語 (Malay)"), ("ro", "ルーマニア語 (Romanian)"),
+                ("sk", "スロバキア語 (Slovak)"), ("sl", "スロベニア語 (Slovenian)"), ("sq", "アルバニア語 (Albanian)"),
+                ("sr", "セルビア語 (Serbian)"), ("th", "タイ語 (Thai)"), ("tr", "トルコ語 (Turkish)"),
+                ("ur", "ウルドゥー語 (Urdu)"), ("vi", "ベトナム語 (Vietnamese)"), ("yi", "イディッシュ語 (Yiddish)"), ("zh", "中国語 (Chinese)")
             ]
         };
 

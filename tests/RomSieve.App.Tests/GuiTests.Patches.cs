@@ -247,7 +247,7 @@ public sealed partial class GuiTests
                         {
                             patchesWindow.Width = patchesWindow.MinWidth;
                             patchesWindow.Height = patchesWindow.MinHeight;
-                            foreach (var locale in new[] { "fr", "en", "es" })
+                            foreach (var locale in new[] { "fr", "en", "es", "ja" })
                             {
                                 vm.UiLocale = locale;
                                 Settle(patchesWindow);
@@ -441,7 +441,7 @@ public sealed partial class GuiTests
 
                     // A choice made, to show « Back to the automatic choice », « Undo » and the block of the file
                     await shown.ApplyCommand.ExecuteAsync(null);
-                    foreach (var locale in new[] { "fr", "en", "es" })
+                    foreach (var locale in new[] { "fr", "en", "es", "ja" })
                     {
                         vm.UiLocale = locale;
                         Settle(patchesWindow);

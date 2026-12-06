@@ -31,7 +31,7 @@ public sealed partial class GuiTests
 
         Directory.CreateDirectory(outputDir);
         var locale = vm.UiLocale;
-        foreach (var language in new[] { "fr", "en", "es" })
+        foreach (var language in new[] { "fr", "en", "es", "ja" })
         {
             vm.UiLocale = language;
             Settle(window);
@@ -48,6 +48,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task OneSource_ShouldKeepTheLookOfTheCollectionStep(string locale)
     {
         await RunOnUiThreadAsync(() =>
@@ -108,6 +109,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task BrowseButtons_ShouldShareOneWidthAtLeastThatOfTheButtonsOfTheSelectedSource(string locale)
     {
         if (Environment.GetEnvironmentVariable("ROMSIEVE_HEADLESS_SKIA") != "1")

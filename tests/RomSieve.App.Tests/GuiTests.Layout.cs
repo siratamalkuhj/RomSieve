@@ -30,6 +30,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task FiltersStep_WithMame_ShouldNeedNoScrolling(string locale)
     {
         await RunOnUiThreadAsync(() =>
@@ -87,6 +88,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task FiltersStep_WithNoIntro_ShouldShowEveryDatCategoryWithoutScrolling(string locale)
     {
         await RunOnUiThreadAsync(() =>
@@ -133,6 +135,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task CollectionStep_WithMame_ShouldShowTheChdFolderAndTheCategoryFileWithoutCuttingThem(string locale)
     {
         await RunOnUiThreadAsync(() =>
@@ -260,6 +263,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task OutputStep_ShouldNeedNoScrollingAtTheDefaultSize(string locale)
     {
         await RunOnUiThreadAsync(() =>
@@ -332,6 +336,7 @@ public sealed partial class GuiTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public async Task NavigationAndFooter_ShouldNotBeCut(string locale)
     {
         if (Environment.GetEnvironmentVariable("ROMSIEVE_HEADLESS_SKIA") != "1")

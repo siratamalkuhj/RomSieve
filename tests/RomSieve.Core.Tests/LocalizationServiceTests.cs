@@ -87,6 +87,7 @@ public sealed partial class LocalizationServiceTests
     [InlineData("fr")]
     [InlineData("en")]
     [InlineData("es")]
+    [InlineData("ja")]
     public void BadDumpTag_ShouldBeTheSameForBothConventions(string locale)
     {
         // The filters tab shows one bad dump option for both conventions: No-Intro marks bad dumps with [b] as TOSEC
@@ -106,10 +107,10 @@ public sealed partial class LocalizationServiceTests
     }
 
     [Fact]
-    public void GetAvailableLocales_ShouldListEnglishFrenchAndSpanishInThisOrder()
+    public void GetAvailableLocales_ShouldListEnglishFrenchSpanishAndJapaneseInThisOrder()
     {
         var codes = _i18n.GetAvailableLocales().Select(l => l.Code).ToList();
-        codes.Should().Equal("en", "fr", "es");
+        codes.Should().Equal("en", "fr", "es", "ja");
     }
 
     /// <summary>The catalogs of every language, the French one being the reference.</summary>
@@ -134,6 +135,44 @@ public sealed partial class LocalizationServiceTests
         i18n.Tr("panel4.btn_simulate").Should().Be("Simular (Dry-Run)");
         i18n.Format(LocalizedMessage.Create("reason.incomplete_multidisk_set", ("found", 1), ("total", 2)))
             .Should().Be("Conjunto de varios discos incompleto (1/2 discos encontrados)");
+    }
+
+    [Fact]
+    public void JapaneseLocale_ShouldTranslateAndUseOnlyCharactersOfShiftJis()
+    {
+        var i18n = new LocalizationService("ja-JP");
+
+        i18n.CurrentLocale.Should().Be("ja");
+        i18n.Tr("nav.filters").Should().Be("フィルター");
+        i18n.GetDefaultCountries().Should().Contain(("JP", "日本"));
+
+        // Every Japanese text keeps to the characters of Shift_JIS (JIS X 0208), so that no glyph needs a Chinese font
+        var outside = LocalizationService.Translations["ja"].Values
+            .Concat(i18n.GetDefaultCountries().Select(c => c.Label))
+            .Concat(i18n.GetDefaultLanguages().Select(l => l.Label))
+            .SelectMany(text => text)
+            .Where(c => !IsShiftJis(c))
+            .Distinct()
+            .ToList();
+        outside.Should().BeEmpty();
+    }
+
+    private static bool IsShiftJis(char c)
+    {
+        if (c < 0x80 || (c >= 0xFF61 && c <= 0xFF9F))
+        {
+            return true;
+        }
+
+        return ShiftJis.GetBytes(c.ToString()) is [_, _] bytes && ShiftJis.GetString(bytes) == c.ToString();
+    }
+
+    private static readonly System.Text.Encoding ShiftJis = CreateShiftJis();
+
+    private static System.Text.Encoding CreateShiftJis()
+    {
+        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+        return System.Text.Encoding.GetEncoding(932, System.Text.EncoderFallback.ReplacementFallback, System.Text.DecoderFallback.ReplacementFallback);
     }
 
     [Fact]
@@ -263,9 +302,9 @@ public sealed partial class LocalizationServiceTests
     }
 
     [Fact]
-    public void EmbeddedJsonResources_ShouldLoadTheFrenchEnglishAndSpanishTranslations()
+    public void EmbeddedJsonResources_ShouldLoadTheFrenchEnglishSpanishAndJapaneseTranslations()
     {
-        LocalizationService.Translations.Keys.Should().BeEquivalentTo("fr", "en", "es");
+        LocalizationService.Translations.Keys.Should().BeEquivalentTo("fr", "en", "es", "ja");
         LocalizationService.Translations.Values.Should().OnlyContain(catalog => catalog.Count > 400);
     }
 
@@ -276,6 +315,7 @@ public sealed partial class LocalizationServiceTests
         locales.Should().Contain(l => l.Code == "fr" && l.Label == "Français");
         locales.Should().Contain(l => l.Code == "en" && l.Label == "English");
         locales.Should().Contain(l => l.Code == "es" && l.Label == "Español");
+        locales.Should().Contain(l => l.Code == "ja" && l.Label == "日本語");
     }
 
     [Theory]
@@ -284,7 +324,7 @@ public sealed partial class LocalizationServiceTests
     [InlineData("es-MX", "es")]
     [InlineData("en-GB", "en")]
     [InlineData("de-DE", "en")]
-    [InlineData("ja-JP", "en")]
+    [InlineData("ja-JP", "ja")]
     public void LocaleOf_ShouldBeTheLanguageOfTheCultureWhenItHasACatalog(string culture, string expected)
     {
         LocalizationService.LocaleOf(CultureInfo.GetCultureInfo(culture)).Should().Be(expected);
