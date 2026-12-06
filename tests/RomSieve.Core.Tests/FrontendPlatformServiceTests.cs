@@ -35,7 +35,7 @@ public sealed class FrontendPlatformServiceTests
     [Fact]
     public void TranslationCatalogs_ShouldNotTakeTheTableForALanguage()
     {
-        LocalizationService.Translations.Keys.Should().BeEquivalentTo("en", "es", "fr");
+        LocalizationService.Translations.Keys.Should().BeEquivalentTo("en", "es", "fr", "ja");
     }
 
     [Fact]

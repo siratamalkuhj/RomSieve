@@ -282,7 +282,7 @@ public sealed class LocalizationService : ILocalizationService
             ],
             ["ja"] =
             [
-                ("M", "多言語 (M / M2 〜 M9 のフラグ)"), ("en", "英語 (English)"), ("fr", "フランス語 (French)"),
+                ("M", "多言語 (M および M2 から M9 のフラグ)"), ("en", "英語 (English)"), ("fr", "フランス語 (French)"),
                 ("de", "ドイツ語 (German)"), ("es", "スペイン語 (Spanish)"), ("it", "イタリア語 (Italian)"),
                 ("ja", "日本語 (Japanese)"), ("nl", "オランダ語 (Dutch)"), ("pt", "ポルトガル語 (Portuguese)"),
                 ("sv", "スウェーデン語 (Swedish)"), ("no", "ノルウェー語 (Norwegian)"), ("da", "デンマーク語 (Danish)"),
