@@ -17,7 +17,7 @@ python3 scripts/ja/ja_sync.py report
 python3 scripts/ja/ja_sync.py todo todo.json
 ```
 
-`todo.json` の各項目（英語・フランス語・今の日本語つき）を訳して `{ "キー": "訳文" }` の形で `done.json` に書き、
+`todo.json` の各項目（英語・フランス語・今の日本語つき）を、`scripts/ja/GLOSSARY.md` の用語とルールに従って訳して `{ "キー": "訳文" }` の形で `done.json` に書き、
 
 ```bash
 python3 scripts/ja/ja_sync.py apply done.json
